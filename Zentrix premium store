@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ZENTRIX — thoughtfully selected technology, style and everyday essentials.">
+<title>ZENTRIX | Premium Online Store</title>
+<style>
+:root{--ink:#171717;--muted:#777;--line:#e8e8e8;--soft:#f5f5f7;--white:#fff;--blue:#06c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}button,input{font:inherit}a{color:inherit;text-decoration:none}
+.top-note{background:#171717;color:#fff;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.3px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;height:64px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:23px;font-weight:800;letter-spacing:3px}.navlinks{display:flex;gap:26px;font-size:13px;color:#444}.navlinks a:hover{color:var(--blue)}
+.navright{display:flex;align-items:center;gap:16px}.cart-button{border:0;background:transparent;cursor:pointer;font-size:14px}.menu-button{display:none;border:0;background:none;font-size:23px}
+.hero{background:linear-gradient(180deg,#fafafa,#f1f1f3);text-align:center;padding:76px 20px 0;overflow:hidden}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#666;font-weight:650}
+.hero h1{font-size:clamp(38px,6vw,70px);letter-spacing:-3px;line-height:1.04;margin:16px auto;max-width:850px;font-weight:750}
+.hero p{font-size:18px;color:#666;margin:14px auto 25px;max-width:620px;line-height:1.6}
+.primary{display:inline-block;background:#171717;color:#fff;border:0;border-radius:30px;padding:13px 24px;font-size:14px;cursor:pointer}.primary:hover{background:#333}
+.hero-image{display:block;width:min(850px,100%);height:310px;object-fit:cover;object-position:center 52%;margin:42px auto 0;border-radius:18px 18px 0 0}
+.section{max-width:1200px;margin:0 auto;padding:65px 22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.section h2{font-size:34px;letter-spacing:-1.2px;margin:0}.section-head p{color:var(--muted);margin:8px 0 0;font-size:14px}
+.category-row{display:flex;gap:10px;overflow-x:auto;padding:3px 0 18px}.chip{border:1px solid #ddd;background:#fff;border-radius:25px;padding:10px 17px;white-space:nowrap;font-size:13px;cursor:pointer}.chip.active,.chip:hover{background:#171717;color:#fff;border-color:#171717}
+.toolbar{display:flex;gap:12px;align-items:center;margin:10px 0 24px}.search{flex:1;min-width:0;border:1px solid #ddd;border-radius:10px;padding:13px 15px;background:#fafafa;outline:none}.search:focus{border-color:#777}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 35px #0000000d}
+.product-photo{height:250px;background:#f5f5f7;position:relative}.product-photo img{width:100%;height:100%;object-fit:cover;display:block}.photo-count{position:absolute;right:12px;bottom:12px;background:#ffffffd9;border-radius:20px;padding:5px 9px;font-size:11px}
+.thumbs{display:flex;gap:7px;padding:9px 12px 0}.thumbs button{width:42px;height:36px;padding:0;border:1px solid #e5e5e5;border-radius:6px;overflow:hidden;background:#fff;cursor:pointer}.thumbs button:focus{outline:2px solid #777}.thumbs img{width:100%;height:100%;object-fit:cover}.product-info{padding:17px}.tag{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#777}.product h3{font-size:18px;margin:8px 0}.desc{font-size:13px;color:#777;line-height:1.5;min-height:39px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.price{font-weight:700;font-size:17px}.add{border:0;background:#171717;color:#fff;border-radius:22px;padding:9px 15px;font-size:12px;cursor:pointer}.add:hover{background:#333}
+.promo{background:#f5f5f7;border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px}.promo h2{font-size:35px;letter-spacing:-1.3px;margin:10px 0}.promo p{color:#666;line-height:1.6}.promo img{width:100%;height:260px;object-fit:cover;border-radius:14px}
+.cart-panel{background:#fafafa;border:1px solid var(--line);border-radius:16px;padding:22px}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}.cart-line button{border:0;background:none;color:#b00;cursor:pointer}.cart-total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:18px 0}.checkout-note{font-size:12px;color:#777;line-height:1.5;margin-top:12px}
+footer{background:#f5f5f7;padding:42px 22px;color:#666}.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-logo{font-size:20px;color:#171717;font-weight:800;letter-spacing:3px}.footer-small{font-size:12px;line-height:1.8}
+.empty{text-align:center;color:#777;padding:35px;grid-column:1/-1}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:13px}.hero{padding-top:55px}.hero-image{height:240px}.promo{padding:25px}.promo h2{font-size:28px}}
+@media(max-width:560px){.nav{height:58px;padding:0 15px}.navlinks{display:none}.menu-button{display:block}.logo{font-size:20px}.hero{padding:48px 16px 0}.hero h1{letter-spacing:-1.8px}.hero p{font-size:15px}.hero-image{height:190px;margin-top:30px}.section{padding:45px 15px}.section h2{font-size:28px}.section-head{display:block}.grid{grid-template-columns:1fr 1fr;gap:11px}.product-photo{height:155px}.product-info{padding:12px}.product h3{font-size:14px}.desc{font-size:11px;min-height:50px}.price{font-size:14px}.add{padding:8px 10px;font-size:11px}.promo{grid-template-columns:1fr;padding:20px}.promo img{height:190px}.toolbar{margin-bottom:16px}.top-note{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="top-note">A considered collection of technology, style and everyday essentials.</div>
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">ZENTRIX</a>
+    <div class="navlinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#about">About</a></div>
+    <div class="navright"><a href="#cart" class="cart-button">Bag <span id="cart-count">0</span></a><button class="menu-button" onclick="document.querySelector('.navlinks').style.display=document.querySelector('.navlinks').style.display==='flex'?'none':'flex'" aria-label="Menu">☰</button></div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">Welcome to ZENTRIX</div>
+  <h1>Better things.<br>Beautifully chosen.</h1>
+  <p>Discover thoughtfully selected technology, fashion and essentials — all in one place.</p>
+  <a class="primary" href="#shop">Explore the collection</a>
+  <img class="hero-image" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=85" onerror="this.src='https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=85'" alt="Modern workspace with premium technology">
+</section>
+
+<section class="section" id="collections">
+  <div class="section-head"><div><div class="eyebrow">Curated for you</div><h2>Shop by collection</h2><p>Explore the categories that make everyday life better.</p></div></div>
+  <div class="category-row" id="filters">
+    <button class="chip active" data-category="All">All products</button>
+    <button class="chip" data-category="Electronics">Electronics</button>
+    <button class="chip" data-category="Laptops">Laptops</button>
+    <button class="chip" data-category="Shoes">Shoes</button>
+    <button class="chip" data-category="Winter">Winter</button>
+    <button class="chip" data-category="Used Cars">Used cars</button>
+  </div>
+</section>
+
+<section class="section" id="shop" style="padding-top:0">
+  <div class="section-head"><div><div class="eyebrow">The ZENTRIX edit</div><h2>Featured products</h2><p>Product details and pricing are sample listings. Confirm availability before ordering.</p></div></div>
+  <div class="toolbar"><input class="search" id="search" placeholder="Search products..." aria-label="Search products"></div>
+  <div class="grid" id="product-grid"></div>
+</section>
+
+<section class="section">
+  <div class="promo">
+    <div><div class="eyebrow">Designed for everyday</div><h2>Technology that fits your life.</h2><p>Explore devices and accessories selected for work, creativity and entertainment.</p><a class="primary" href="#shop">Discover products</a></div>
+    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=85" alt="Laptop on a clean desk">
+  </div>
+</section>
+
+<section class="section" id="cart">
+  <div class="section-head"><div><div class="eyebrow">Your selection</div><h2>Your shopping bag</h2><p>Review your items before continuing.</p></div></div>
+  <div class="cart-panel"><div id="cart-items"><div class="empty">Your bag is empty.</div></div><div class="cart-total"><span>Total</span><span id="cart-total">$0.00</span></div><button class="primary" onclick="checkout()">Continue to checkout</button><div class="checkout-note">Demo storefront: checkout is not connected yet. Add your approved Nomod hosted checkout URL or connect a secure server-side integration before accepting payments. Never place secret API keys in this HTML file.</div></div>
+</section>
+</main>
+
+<footer id="about"><div class="footer-inner"><div><div class="footer-logo">ZENTRIX</div><div class="footer-small">Smart shopping. Better living.</div></div><div class="footer-small">International online shopping<br>Customer support: <a href="mailto:YOUR-EMAIL@example.com">Add your business email</a><br>© 2026 ZENTRIX. All rights reserved.</div></div></footer>
+
+<script>
+const products = [
+ {id:1,name:"Premium Smartphone",category:"Electronics",price:899,desc:"A powerful everyday smartphone with a vivid display and advanced camera.",images:["https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=900&q=85"]},
+ {id:2,name:"Ultrabook Laptop",category:"Laptops",price:1299,desc:"A slim, modern laptop for productivity, study and creative work.",images:["https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=85"]},
+ {id:3,name:"Everyday Sneakers",category:"Shoes",price:119,desc:"Versatile low-profile sneakers designed for everyday comfort.",images:["https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=85"]},
+ {id:4,name:"Ceramic Space Heater",category:"Winter",price:89,desc:"Compact room heating for a comfortable indoor space. Check local safety ratings.",images:["https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1615874694520-474822394e73?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"]},
+ {id:5,name:"Premium Wireless Headphones",category:"Electronics",price:249,desc:"Comfort-focused wireless audio for music, calls and travel.",images:["https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=85"]},
+ {id:6,name:"Pre-owned Sedan",category:"Used Cars",price:12500,desc:"Example vehicle listing. Add verified make, model, year, mileage and inspection details.",images:["https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=900&q=85"]}
+];
+let activeCategory="All";let cart=[];
+function renderProducts(){
+ const term=document.getElementById('search').value.toLowerCase();
+ const list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(p.name+" "+p.category+" "+p.desc).toLowerCase().includes(term));
+ document.getElementById('product-grid').innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-photo"><img src="${p.images[0]}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/800x600/f5f5f7/555?text=ZENTRIX+Product'"><span class="photo-count">3 photos</span></div><div class="thumbs">${p.images.map((src,i)=>`<button type="button" aria-label="View photo ${i+1} of ${p.name}" onclick="this.closest('.product').querySelector('.product-photo img').src='${src}'"><img src="${src}" alt="" loading="lazy"></button>`).join('')}</div><div class="product-info"><div class="tag">${p.category}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price-row"><span class="price">$${p.price.toLocaleString('en-US')}</span><button class="add" onclick="addToCart(${p.id})">Add to bag</button></div></div></article>`).join(''):'<div class="empty">No products found. Try another search.</div>';
+}
+function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});renderCart();}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);renderCart();}
+function renderCart(){
+ const count=cart.reduce((s,x)=>s+x.qty,0);document.getElementById('cart-count').textContent=count;
+ const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+ document.getElementById('cart-total').textContent='$'+total.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.getElementById('cart-items').innerHTML=cart.length?cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-line"><span>${p.name} × ${x.qty}</span><span>$${(p.price*x.qty).toLocaleString('en-US')} <button onclick="removeFromCart(${p.id})">Remove</button></span></div>`}).join(''):'<div class="empty">Your bag is empty.</div>';
+}
+function checkout(){if(!cart.length){alert('Your shopping bag is empty.');return;}alert('Checkout is not connected yet. Add your approved Nomod hosted checkout URL or secure backend integration before taking payments.');}
+document.getElementById('filters').addEventListener('click',e=>{if(!e.target.matches('button[data-category]'))return;activeCategory=e.target.dataset.category;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b===e.target));renderProducts();});
+document.getElementById('search').addEventListener('input',renderProducts);
+renderProducts();renderCart();
+</script>
+</body>
+</html>
